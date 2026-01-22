@@ -1,0 +1,113 @@
+{
+    "version": 1,
+    "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "ip_type": "ERROR_IP",
+    "signals": [
+        {
+            "name": "error_status",
+            "subfield": null,
+            "signal_type": "status",
+            "direction": "internal",
+            "category": "register",
+            "width": 2,
+            "description": "Error status register bits [1:0] that trigger interrupt output.",
+            "bit_positions": [1, 0]
+        },
+        {
+            "name": "error_status",
+            "subfield": "error_0",
+            "signal_type": "status",
+            "direction": "internal",
+            "category": "register",
+            "width": 1,
+            "description": "Error flag bit 0 of ERROR_STATUS register.",
+            "bit_positions": [0]
+        },
+        {
+            "name": "error_status",
+            "subfield": "error_1",
+            "signal_type": "status",
+            "direction": "internal",
+            "category": "register",
+            "width": 1,
+            "description": "Error flag bit 1 of ERROR_STATUS register.",
+            "bit_positions": [1]
+        },
+        {
+            "name": "interrupt",
+            "subfield": null,
+            "signal_type": "control",
+            "direction": "out",
+            "category": "interface",
+            "width": 1,
+            "description": "Level-sensitive interrupt output, asserted when any error bit is set.",
+            "bit_positions": null
+        }
+    ],
+    "assertion_cases": {
+        "f47ac10b-58cc-4372-a567-0e02b2c3d479": {
+            "id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+            "assertion_name": "A1_ERROR_IMPLIES_IRQ",
+            "feature": "Interrupt behavior",
+            "signals": [
+                "error_status",
+                "interrupt"
+            ],
+            "parameters": [],
+            "description": "When any error bit is set in error_status[1:0], the interrupt output must be asserted.",
+            "antecedent": "error_status[1:0] is non-zero (any error bit set).",
+            "consequent": "interrupt is HIGH.",
+            "timing": "immediate",
+            "quote": "Interrupt is asserted (HIGH) when either error_0 or error_1 is set",
+            "additional_notes": "Property: (error_status[1:0] != 2'b00) |-> interrupt"
+        },
+        "6ba7b810-9dad-11d1-80b4-00c04fd430c8": {
+            "id": "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+            "assertion_name": "A2_NO_ERROR_NO_IRQ",
+            "feature": "Interrupt behavior",
+            "signals": [
+                "error_status",
+                "interrupt"
+            ],
+            "parameters": [],
+            "description": "When all error bits are clear in error_status[1:0], the interrupt output must be deasserted.",
+            "antecedent": "error_status[1:0] is zero (no error bits set).",
+            "consequent": "interrupt is LOW.",
+            "timing": "immediate",
+            "quote": "Interrupt is deasserted (LOW) when both error bits are cleared",
+            "additional_notes": "Property: (error_status[1:0] == 2'b00) |-> !interrupt"
+        },
+        "6ba7b811-9dad-11d1-80b4-00c04fd430c8": {
+            "id": "6ba7b811-9dad-11d1-80b4-00c04fd430c8",
+            "assertion_name": "A3_ERROR_BIT0_IRQ",
+            "feature": "Interrupt behavior",
+            "signals": [
+                "error_status.error_0",
+                "interrupt"
+            ],
+            "parameters": [],
+            "description": "When error_status bit 0 has a rising edge, the interrupt output must be asserted.",
+            "antecedent": "error_status[0] rises (0 to 1 transition).",
+            "consequent": "interrupt is HIGH.",
+            "timing": "immediate",
+            "quote": "On rising edge of error_0, interrupt must be HIGH",
+            "additional_notes": "Property: $rose(error_status[0]) |-> interrupt"
+        },
+        "6ba7b812-9dad-11d1-80b4-00c04fd430c8": {
+            "id": "6ba7b812-9dad-11d1-80b4-00c04fd430c8",
+            "assertion_name": "A4_ERROR_BIT1_IRQ",
+            "feature": "Interrupt behavior",
+            "signals": [
+                "error_status.error_1",
+                "interrupt"
+            ],
+            "parameters": [],
+            "description": "When error_status bit 1 has a rising edge, the interrupt output must be asserted.",
+            "antecedent": "error_status[1] rises (0 to 1 transition).",
+            "consequent": "interrupt is HIGH.",
+            "timing": "immediate",
+            "quote": "On rising edge of error_1, interrupt must be HIGH",
+            "additional_notes": "Property: $rose(error_status[1]) |-> interrupt"
+        }
+    }
+}
