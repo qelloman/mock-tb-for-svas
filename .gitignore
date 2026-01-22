@@ -1,0 +1,73 @@
+# =============================================================================
+# Simulation Results and Tool-Generated Files
+# =============================================================================
+
+# Xcelium/Xrun
+xcelium.d/
+INCA_libs/
+cov_work/
+*.shm/
+waves.shm/
+*.trn
+*.dsn
+*.key
+*.log
+*.history
+*.err
+
+# Waveforms
+*.vcd
+*.fsdb
+*.vpd
+
+# Coverage
+cov_work/
+*.ucm
+*.ucd
+urgReport/
+simv.vdb/
+
+# VCS
+csrc/
+simv
+simv.daidir/
+ucli.key
+vc_hdrs.h
+DVEfiles/
+
+# Questa/ModelSim
+work/
+transcript
+vsim.wlf
+*.wlf
+modelsim.ini
+
+# Verdi
+verdiLog/
+novas.*
+*.fsdb
+nWaveLog/
+*.rc
+
+# Synopsys
+*.svf
+*.mr
+*.pvl
+*.syn
+
+# General
+*.bak
+*.orig
+*~
+\#*\#
+.*.swp
+.*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.sublime-*
