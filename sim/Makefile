@@ -5,20 +5,6 @@
 XRUN = xrun
 IMC  = imc
 
-RTL_DIR = ../rtl
-TB_DIR  = ../tb
-
-RTL_FILES = \
-    $(RTL_DIR)/reg_file.sv \
-    $(RTL_DIR)/simple_error_ip.sv
-
-TB_FILES = \
-    $(TB_DIR)/interface/apb_if.sv \
-    $(TB_DIR)/ral/error_ip_ral_pkg.sv \
-    $(TB_DIR)/pkg/error_ip_tb_pkg.sv \
-    $(TB_DIR)/sva/error_ip_sva.sv \
-    $(TB_DIR)/top/tb_top.sv
-
 UVM_OPTS = -uvm +UVM_VERBOSITY=UVM_MEDIUM
 
 COV_OPTS = -coverage a -covoverwrite
@@ -28,14 +14,7 @@ XRUN_OPTS = -64bit \
             -access +rwc \
             -timescale 1ns/1ps \
             $(UVM_OPTS) \
-            $(COV_OPTS) \
-            -incdir $(TB_DIR)/pkg \
-            -incdir $(TB_DIR)/interface \
-            -incdir $(TB_DIR)/ral \
-            -incdir $(TB_DIR)/agent \
-            -incdir $(TB_DIR)/env \
-            -incdir $(TB_DIR)/test \
-            -incdir $(TB_DIR)/sva
+            $(COV_OPTS)
 
 TEST ?= error_ip_base_test
 
@@ -48,8 +27,7 @@ all: sim
 
 sim:
 	$(XRUN) $(XRUN_OPTS) \
-		$(RTL_FILES) \
-		$(TB_FILES) \
+		-f filelist.f \
 		+UVM_TESTNAME=$(TEST) \
 		-l sim.log
 	@echo ""
@@ -60,8 +38,7 @@ sim:
 
 sim_gui:
 	$(XRUN) $(XRUN_OPTS) \
-		$(RTL_FILES) \
-		$(TB_FILES) \
+		-f filelist.f \
 		+UVM_TESTNAME=$(TEST) \
 		-gui \
 		-l sim.log

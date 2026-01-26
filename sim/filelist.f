@@ -1,3 +1,12 @@
+// Include directories
++incdir+../tb/pkg
++incdir+../tb/interface
++incdir+../tb/ral
++incdir+../tb/agent
++incdir+../tb/env
++incdir+../tb/test
++incdir+../tb/sva
+
 // RTL files
 ../rtl/reg_file.sv
 ../rtl/simple_error_ip.sv
