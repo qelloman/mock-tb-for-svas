@@ -59,7 +59,7 @@ cov_gui:
 	$(IMC) -load cov_work/scope/test &
 
 clean:
-	rm -rf xcelium.d cov_work *.log *.shm *.key *.vcd INCA_libs waves.shm *.trn *.dsn
+	rm -rf xcelium.d cov_work *.log *.shm *.key *.vcd INCA_libs waves.shm *.trn *.dsn sim.history
 
 help:
 	@echo "Usage:"
