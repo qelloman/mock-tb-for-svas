@@ -1,4 +1,4 @@
-# Simple Error IP - UVM Testbench with SVA
+# Normal - UVM Testbench with SVA
 
 A minimal UVM testbench demonstrating SystemVerilog Assertions (SVA) with register verification. This project showcases how to bind SVA directly to DUT internal signals for cycle-accurate assertion checking.
 
@@ -17,7 +17,7 @@ This testbench was created to demonstrate:
 │                              tb_top                                          │
 │                                                                              │
 │  ┌─────────────────┐              ┌──────────────────────────────────────┐  │
-│  │  APB Interface  │              │           DUT: simple_error_ip       │  │
+│  │  APB Interface  │              │           DUT: normal       │  │
 │  │    (apb_if)     │◄────────────►│                                      │  │
 │  │                 │              │  ┌────────────────────────────────┐  │  │
 │  └────────┬────────┘              │  │   reg_file (sub-module)        │  │  │
@@ -33,7 +33,7 @@ This testbench was created to demonstrate:
 │  │  - Predictor                │                     │ bind                 │
 │  └─────────────────────────────┘                     ▼                      │
 │                                        ┌─────────────────────────────────┐  │
-│                                        │   SVA Module (error_ip_sva)     │  │
+│                                        │   SVA Module (normal_sva)     │  │
 │                                        │                                 │  │
 │                                        │   Samples directly:             │  │
 │                                        │   - u_reg_file.regs[0:3]        │  │
@@ -50,15 +50,15 @@ This testbench was created to demonstrate:
 ral-tb5/
 ├── rtl/
 │   ├── reg_file.sv              # Register sub-module with regs[0:3] array
-│   └── simple_error_ip.sv       # Top-level DUT with APB interface
+│   └── normal.sv       # Top-level DUT with APB interface
 │
 ├── tb/
 │   ├── pkg/
-│   │   └── error_ip_tb_pkg.sv   # Main testbench package
+│   │   └── normal_tb_pkg.sv   # Main testbench package
 │   ├── interface/
 │   │   └── apb_if.sv            # APB bus interface
 │   ├── ral/
-│   │   └── error_ip_ral_pkg.sv  # RAL model with backdoor paths
+│   │   └── normal_ral_pkg.sv  # RAL model with backdoor paths
 │   ├── agent/
 │   │   ├── apb_seq_item.sv      # APB transaction
 │   │   ├── apb_driver.sv        # APB driver
@@ -66,19 +66,19 @@ ral-tb5/
 │   │   ├── apb_sequencer.sv     # APB sequencer
 │   │   ├── apb_agent.sv         # APB agent
 │   │   └── apb_adapter.sv       # RAL to APB adapter
-│   ├── env/
-│   │   ├── error_ip_scoreboard.sv
-│   │   └── error_ip_env.sv
+│   ├── envi/
+│   │   ├── normal_scoreboard.sv
+│   │   └── normal_env.sv
 │   ├── test/
-│   │   ├── error_ip_base_test.sv
-│   │   └── error_ip_test_seq.sv
+│   │   ├── normal_base_test.sv
+│   │   └── normal_test_seq.sv
 │   ├── sva/
-│   │   └── error_ip_sva.sv      # SVA module + bind statement
+│   │   └── normal_sva.sv      # SVA module + bind statement
 │   └── top/
 │       └── tb_top.sv            # Top-level testbench
 │
 ├── doc/
-│   └── simple_error_ip_spec.md  # IP specification document
+│   └── normal_spec.md  # IP specification document
 │
 ├── sim/
 │   ├── Makefile                 # Build and run targets
@@ -133,8 +133,8 @@ UVM_INFO @ 1015000: uvm_test_top [TEST] ************ TEST PASSED ************
 The SVA module binds directly to DUT internal signals, ensuring perfect synchronization:
 
 ```systemverilog
-// In error_ip_sva.sv
-bind simple_error_ip error_ip_sva #(...) u_sva (
+// In normal_sva.sv
+bind normal normal_sva #(...) u_sva (
   .clk       (clk),
   .rst_n     (rst_n),
   .regs      (u_reg_file.regs),    // Direct access to register array
@@ -158,7 +158,7 @@ logic [DATA_WIDTH-1:0] regs [0:NUM_REGS-1];
 RAL model configured with HDL paths for backdoor read/write:
 
 ```systemverilog
-// In error_ip_ral_pkg.sv
+// In normal_ral_pkg.sv
 add_hdl_path("tb_top.u_dut.u_reg_file");
 ctrl_reg.add_hdl_path_slice("regs[0]", 0, 32);
 error_status.add_hdl_path_slice("regs[1]", 0, 32);

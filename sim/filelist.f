@@ -3,7 +3,7 @@
 +incdir+../tb/interface
 +incdir+../tb/ral
 +incdir+../tb/agent
-+incdir+../tb/env
++incdir+../tb/envi
 +incdir+../tb/test
 +incdir+../tb/sva
 
