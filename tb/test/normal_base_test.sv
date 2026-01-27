@@ -1,5 +1,5 @@
 //=============================================================================
-// Error IP Base Test
+// NORMAL Base Test
 //=============================================================================
 class normal_base_test extends uvm_test;
   `uvm_component_utils(normal_base_test)

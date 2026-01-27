@@ -1,5 +1,5 @@
 //=============================================================================
-// SVA Module for Error IP
+// SVA Module for NORMAL
 // - Binds directly to DUT signals (0 cycle lag)
 // - Accesses register array via hierarchical path through bind
 // - Includes UVM info messages for assertion pass/fail with timestamps

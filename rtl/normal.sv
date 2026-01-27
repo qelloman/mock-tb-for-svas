@@ -1,5 +1,5 @@
 //=============================================================================
-// Simple Error IP
+// Simple NORMAL
 // - APB-lite interface
 // - Register sub-module with array-based registers
 // - Interrupt output based on error_status register

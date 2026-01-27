@@ -1,5 +1,5 @@
 //=============================================================================
-// Error IP Environment
+// NORMAL Environment
 //=============================================================================
 class normal_env extends uvm_env;
   `uvm_component_utils(normal_env)

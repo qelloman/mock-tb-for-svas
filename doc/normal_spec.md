@@ -1,8 +1,8 @@
-# Simple Error IP Specification
+# Simple NORMAL Specification
 
 ## 1. Overview
 
-The Simple Error IP is a minimal register-based peripheral designed for demonstrating UVM testbench methodology with SystemVerilog Assertions (SVA). It features an APB-Lite bus interface, a register file sub-module, and interrupt generation logic.
+The Simple NORMAL is a minimal register-based peripheral designed for demonstrating UVM testbench methodology with SystemVerilog Assertions (SVA). It features an APB-Lite bus interface, a register file sub-module, and interrupt generation logic.
 
 ### 1.1 Features
 

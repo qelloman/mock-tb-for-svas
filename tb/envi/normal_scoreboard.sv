@@ -1,5 +1,5 @@
 //=============================================================================
-// Error IP Scoreboard
+// NORMAL Scoreboard
 //=============================================================================
 class normal_scoreboard extends uvm_scoreboard;
   `uvm_component_utils(normal_scoreboard)

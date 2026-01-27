@@ -1,5 +1,5 @@
 //=============================================================================
-// RAL Model Package for Error IP
+// RAL Model Package for NORMAL
 //=============================================================================
 package normal_ral_pkg;
   import uvm_pkg::*;
