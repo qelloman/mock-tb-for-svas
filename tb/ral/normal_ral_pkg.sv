@@ -1,7 +1,7 @@
 //=============================================================================
 // RAL Model Package for Error IP
 //=============================================================================
-package error_ip_ral_pkg;
+package normal_ral_pkg;
   import uvm_pkg::*;
   `include "uvm_macros.svh"
   
@@ -60,15 +60,15 @@ package error_ip_ral_pkg;
   //===========================================================================
   // Register Block
   //===========================================================================
-  class error_ip_reg_block extends uvm_reg_block;
-    `uvm_object_utils(error_ip_reg_block)
+  class normal_reg_block extends uvm_reg_block;
+    `uvm_object_utils(normal_reg_block)
     
     rand ctrl_reg_c         ctrl_reg;
     rand error_status_reg_c error_status;
     
     uvm_reg_map default_map;
     
-    function new(string name = "error_ip_reg_block");
+    function new(string name = "normal_reg_block");
       super.new(name, UVM_NO_COVERAGE);
     endfunction
     

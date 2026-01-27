@@ -1,12 +1,12 @@
 //=============================================================================
-// Error IP Test Sequence
+// Normal Test Sequence
 //=============================================================================
-class error_ip_test_seq extends uvm_sequence #(apb_seq_item);
-  `uvm_object_utils(error_ip_test_seq)
+class normal_test_seq extends uvm_sequence #(apb_seq_item);
+  `uvm_object_utils(normal_test_seq)
   
-  error_ip_reg_block reg_model;
+  normal_reg_block reg_model;
   
-  function new(string name = "error_ip_test_seq");
+  function new(string name = "normal_test_seq");
     super.new(name);
   endfunction
   
@@ -15,7 +15,7 @@ class error_ip_test_seq extends uvm_sequence #(apb_seq_item);
     uvm_reg_data_t value;
     
     `uvm_info("SEQ", "========================================", UVM_MEDIUM)
-    `uvm_info("SEQ", "Starting Error IP Test Sequence", UVM_MEDIUM)
+    `uvm_info("SEQ", "Starting Normal Test Sequence", UVM_MEDIUM)
     `uvm_info("SEQ", "========================================", UVM_MEDIUM)
     
     //=========================================================================

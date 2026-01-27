@@ -4,7 +4,7 @@
 // - Accesses register array via hierarchical path through bind
 // - Includes UVM info messages for assertion pass/fail with timestamps
 //=============================================================================
-module error_ip_sva
+module normal_sva
   import uvm_pkg::*;
 #(
   parameter int NUM_REGS   = 4,
@@ -123,7 +123,7 @@ endmodule
 // Bind Statement - Connects SVA module to DUT
 // Placed in same file to keep all SVA-related code together
 //=============================================================================
-bind simple_error_ip error_ip_sva #(
+bind normal normal_sva #(
   .NUM_REGS   (NUM_REGS),
   .DATA_WIDTH (DATA_WIDTH)
 ) u_sva (

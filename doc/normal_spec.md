@@ -16,7 +16,7 @@ The Simple Error IP is a minimal register-based peripheral designed for demonstr
 
 ```
                     ┌─────────────────────────────────────────┐
-                    │           simple_error_ip               │
+                    │           normal               │
                     │                                         │
     APB Bus         │  ┌───────────────────────────────────┐  │
    ─────────────────┼─►│         reg_file                  │  │
@@ -153,7 +153,7 @@ assign interrupt = |u_reg_file.regs[1][1:0];  // ERROR_STATUS bits [1:0]
 ### 5.1 Module Hierarchy
 
 ```
-simple_error_ip
+normal
 └── u_reg_file (reg_file)
     └── regs[0:3] (register array)
 ```

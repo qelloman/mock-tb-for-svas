@@ -1,5 +1,5 @@
 #===============================================================================
-# Makefile for Error IP UVM Testbench
+# Makefile for Normal UVM Testbench
 #===============================================================================
 
 XRUN = xrun
@@ -16,7 +16,7 @@ XRUN_OPTS = -64bit \
             $(UVM_OPTS) \
             $(COV_OPTS)
 
-TEST ?= error_ip_base_test
+TEST ?= normal_base_test
 
 # VCD waveform file
 VCD_FILE = waves.vcd
@@ -71,4 +71,4 @@ help:
 	@echo "  make clean     - Clean generated files"
 	@echo ""
 	@echo "Variables:"
-	@echo "  TEST=<name>    - Specify test (default: error_ip_base_test)"
+	@echo "  TEST=<name>    - Specify test (default: normal_base_test)"

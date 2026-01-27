@@ -1,10 +1,10 @@
 //=============================================================================
 // Error IP Base Test
 //=============================================================================
-class error_ip_base_test extends uvm_test;
-  `uvm_component_utils(error_ip_base_test)
+class normal_base_test extends uvm_test;
+  `uvm_component_utils(normal_base_test)
   
-  error_ip_env env;
+  normal_env env;
   
   function new(string name, uvm_component parent);
     super.new(name, parent);
@@ -12,7 +12,7 @@ class error_ip_base_test extends uvm_test;
   
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
-    env = error_ip_env::type_id::create("env", this);
+    env = normal_env::type_id::create("env", this);
   endfunction
   
   function void end_of_elaboration_phase(uvm_phase phase);
@@ -21,13 +21,13 @@ class error_ip_base_test extends uvm_test;
   endfunction
   
   task run_phase(uvm_phase phase);
-    error_ip_test_seq seq;
+    normal_test_seq seq;
     
     phase.raise_objection(this);
     
     `uvm_info("TEST", "Starting test...", UVM_MEDIUM)
     
-    seq = error_ip_test_seq::type_id::create("seq");
+    seq = normal_test_seq::type_id::create("seq");
     seq.reg_model = env.reg_model;
     seq.start(env.agent.sequencer);
     

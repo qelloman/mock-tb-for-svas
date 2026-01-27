@@ -1,12 +1,12 @@
 //=============================================================================
 // Error IP Environment
 //=============================================================================
-class error_ip_env extends uvm_env;
-  `uvm_component_utils(error_ip_env)
+class normal_env extends uvm_env;
+  `uvm_component_utils(normal_env)
   
   apb_agent           agent;
-  error_ip_scoreboard scoreboard;
-  error_ip_reg_block  reg_model;
+  normal_scoreboard scoreboard;
+  normal_reg_block  reg_model;
   apb_adapter         adapter;
   uvm_reg_predictor #(apb_seq_item) predictor;
   
@@ -19,10 +19,10 @@ class error_ip_env extends uvm_env;
     
     // Create agent and scoreboard
     agent      = apb_agent::type_id::create("agent", this);
-    scoreboard = error_ip_scoreboard::type_id::create("scoreboard", this);
+    scoreboard = normal_scoreboard::type_id::create("scoreboard", this);
     
     // Create and configure RAL model
-    reg_model = error_ip_reg_block::type_id::create("reg_model");
+    reg_model = normal_reg_block::type_id::create("reg_model");
     reg_model.build();
     reg_model.reset();
     
@@ -31,7 +31,7 @@ class error_ip_env extends uvm_env;
     predictor = uvm_reg_predictor #(apb_seq_item)::type_id::create("predictor", this);
     
     // Share RAL model via config_db
-    uvm_config_db#(error_ip_reg_block)::set(this, "scoreboard", "reg_model", reg_model);
+    uvm_config_db#(normal_reg_block)::set(this, "scoreboard", "reg_model", reg_model);
   endfunction
   
   function void connect_phase(uvm_phase phase);

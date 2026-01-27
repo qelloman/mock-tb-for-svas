@@ -10,7 +10,7 @@
 //   0x08: RESERVED_0    - Reserved
 //   0x0C: RESERVED_1    - Reserved
 //=============================================================================
-module simple_error_ip #(
+module normal #(
   parameter int NUM_REGS   = 4,
   parameter int DATA_WIDTH = 32,
   parameter int ADDR_WIDTH = 8

@@ -1,11 +1,11 @@
 //=============================================================================
 // Error IP Testbench Package
 //=============================================================================
-package error_ip_tb_pkg;
+package normal_tb_pkg;
   import uvm_pkg::*;
   `include "uvm_macros.svh"
   
-  import error_ip_ral_pkg::*;
+  import normal_ral_pkg::*;
   
   // Agent components
   `include "apb_seq_item.sv"
@@ -16,11 +16,11 @@ package error_ip_tb_pkg;
   `include "apb_adapter.sv"
   
   // Environment
-  `include "error_ip_scoreboard.sv"
-  `include "error_ip_env.sv"
+  `include "normal_scoreboard.sv"
+  `include "normal_env.sv"
   
   // Test and sequences
-  `include "error_ip_test_seq.sv"
-  `include "error_ip_base_test.sv"
+  `include "normal_test_seq.sv"
+  `include "normal_base_test.sv"
   
 endpackage
